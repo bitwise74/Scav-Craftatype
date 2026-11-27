@@ -1,0 +1,40 @@
+<Project>
+  <PropertyGroup>
+    <ProjectName>ScavCraftatype</ProjectName>
+
+    <!-- Set this if auto-detection misses your install. -->
+    <ManualBaseGamePath></ManualBaseGamePath>
+    <BaseGamePath Condition="'$(BaseGamePath)' == '' and '$(ManualBaseGamePath)' != ''">$(ManualBaseGamePath)</BaseGamePath>
+  </PropertyGroup>
+
+  <Choose>
+    <When Condition="'$(BaseGamePath)' != ''" />
+    <When Condition="Exists('C:\Program Files (x86)\Steam\steamapps\common\Casualties Unknown')">
+      <PropertyGroup><BaseGamePath>C:\Program Files (x86)\Steam\steamapps\common\Casualties Unknown</BaseGamePath></PropertyGroup>
+    </When>
+    <When Condition="Exists('C:\Program Files\Steam\steamapps\common\Casualties Unknown')">
+      <PropertyGroup><BaseGamePath>C:\Program Files\Steam\steamapps\common\Casualties Unknown</BaseGamePath></PropertyGroup>
+    </When>
+    <When Condition="Exists('$(HOME)/.steam/steam/steamapps/common/Casualties Unknown')">
+      <PropertyGroup><BaseGamePath>$(HOME)/.steam/steam/steamapps/common/Casualties Unknown</BaseGamePath></PropertyGroup>
+    </When>
+    <When Condition="Exists('$(HOME)/.local/share/Steam/steamapps/common/Casualties Unknown')">
+      <PropertyGroup><BaseGamePath>$(HOME)/.local/share/Steam/steamapps/common/Casualties Unknown</BaseGamePath></PropertyGroup>
+    </When>
+  </Choose>
+
+  <PropertyGroup>
+    <BepInExDir Condition="'$(BepInExDir)' == '' and '$(BaseGamePath)' != ''">$(BaseGamePath)/BepInEx</BepInExDir>
+    <GameAssembliesDir Condition="'$(GameAssembliesDir)' == '' and '$(BaseGamePath)' != ''">$(BaseGamePath)/CasualtiesUnknown_Data/Managed</GameAssembliesDir>
+  </PropertyGroup>
+
+  <Choose>
+    <When Condition="'$(CUCoreLibDllPath)' != ''" />
+    <When Condition="'$(BepInExDir)' != '' and Exists('$(BepInExDir)/plugins/CUCoreLib.dll')">
+      <PropertyGroup><CUCoreLibDllPath>$(BepInExDir)/plugins/CUCoreLib.dll</CUCoreLibDllPath></PropertyGroup>
+    </When>
+    <When Condition="'$(BepInExDir)' != '' and Exists('$(BepInExDir)/plugins/CUCoreLib/CUCoreLib.dll')">
+      <PropertyGroup><CUCoreLibDllPath>$(BepInExDir)/plugins/CUCoreLib/CUCoreLib.dll</CUCoreLibDllPath></PropertyGroup>
+    </When>
+  </Choose>
+</Project>

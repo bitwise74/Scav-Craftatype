@@ -1,0 +1,321 @@
+{
+  "version": 2,
+  "name": "ScavCraftatype",
+  "target": "overlay",
+  "width": 1920,
+  "height": 1080,
+  "sortingOrder": 250,
+  "closeOnEscape": true,
+  "elements": [
+    {
+      "id": "Window",
+      "name": "ScavCraftatypeWindow",
+      "type": "panel",
+      "sprite": "uiBlockNano",
+      "color": "#171717F2",
+      "pos": [0, 0],
+      "size": [1000, 720],
+      "children": [
+        {
+          "id": "Title",
+          "type": "text",
+          "text": "Material counter",
+          "fontSize": 24,
+          "textColor": "#F2E6CFFF",
+          "align": "Left",
+          "textPadding": [24, 24, 0, 0],
+          "pos": [0, 330],
+          "size": [960, 40]
+        },
+        {
+          "id": "CraftAllButton",
+          "type": "button",
+          "sprite": "uiBlockNano",
+          "color": "#2F4A2FFF",
+          "text": "Craft everything",
+          "fontSize": 15,
+          "textColor": "#D8FFD8FF",
+          "onClick": "OnCraftEverythingClicked",
+          "pos": [300, 330],
+          "size": [190, 36]
+        },
+        {
+          "id": "CloseButton",
+          "type": "button",
+          "sprite": "uiBlockNano",
+          "color": "#333333FF",
+          "text": "X",
+          "fontSize": 20,
+          "textColor": "#E8E8E8FF",
+          "onClick": "OnCloseClicked",
+          "pos": [466, 330],
+          "size": [40, 40]
+        },
+        {
+          "id": "SearchInput",
+          "type": "input",
+          "sprite": "uiBlockNano",
+          "color": "#242424FF",
+          "placeholder": "Search item or liquid...",
+          "placeholderColor": "#8A8A8AFF",
+          "fontSize": 18,
+          "textColor": "#F0F0F0FF",
+          "contentType": "standard",
+          "onValueChanged": "OnSearchChanged",
+          "textPadding": [12, 12, 0, 0],
+          "pos": [-270, 262],
+          "size": [420, 40]
+        },
+        {
+          "id": "GoalScroll",
+          "type": "scroll",
+          "sprite": "uiBlockNano",
+          "color": "#1E1E1EFF",
+          "pos": [-270, -20],
+          "size": [420, 520],
+          "scrollbar": true,
+          "scrollbarWidth": 18,
+          "scrollbarColor": "#555555FF",
+          "scrollHandleColor": "#A0A0A0FF",
+          "viewportPadding": [6, 6, 6, 6],
+          "layout": {
+            "type": "vertical",
+            "padding": [6, 6, 6, 6],
+            "spacing": 4,
+            "controlWidth": true,
+            "controlHeight": false,
+            "expandWidth": true
+          },
+          "fitHeight": "preferred",
+          "children": [
+            {
+              "id": "RecipeRow",
+              "name": "RecipeRow",
+              "type": "button",
+              "template": true,
+              "sprite": "uiBlockNano",
+              "color": "#2B2B2BFF",
+              "size": [396, 44],
+              "layoutElement": {
+                "preferredHeight": 44
+              },
+              "children": [
+                {
+                  "id": "RecipeIcon",
+                  "type": "image",
+                  "sprite": "",
+                  "color": "#FFFFFFFF",
+                  "anchorMin": [0, 0.5],
+                  "anchorMax": [0, 0.5],
+                  "pivot": [0, 0.5],
+                  "pos": [6, 0],
+                  "size": [24, 24],
+                  "raycast": false
+                },
+                {
+                  "id": "RecipeName",
+                  "type": "text",
+                  "text": "Recipe",
+                  "fontSize": 18,
+                  "textColor": "#E8E8E8FF",
+                  "align": "Left",
+                  "anchorMin": [0, 0],
+                  "anchorMax": [1, 1],
+                  "size": [0, 0],
+                  "textPadding": [36, 12, 0, 0],
+                  "wrap": false,
+                  "overflow": "ellipsis"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SelectedLabel",
+          "type": "text",
+          "text": "Select an item",
+          "fontSize": 22,
+          "textColor": "#F2E6CFFF",
+          "align": "Left",
+          "textPadding": [12, 12, 0, 0],
+          "pos": [250, 262],
+          "size": [480, 40]
+        },
+        {
+          "id": "MaterialHeader",
+          "type": "text",
+          "text": "RAW MATERIALS",
+          "fontSize": 15,
+          "textColor": "#A8A8A8FF",
+          "align": "Left",
+          "textPadding": [12, 12, 0, 0],
+          "pos": [250, 230],
+          "size": [480, 20]
+        },
+        {
+          "id": "MaterialScroll",
+          "type": "scroll",
+          "sprite": "uiBlockNano",
+          "color": "#1E1E1EFF",
+          "pos": [250, 65],
+          "size": [480, 300],
+          "scrollbar": true,
+          "scrollbarWidth": 18,
+          "scrollbarColor": "#555555FF",
+          "scrollHandleColor": "#A0A0A0FF",
+          "viewportPadding": [6, 6, 6, 6],
+          "layout": {
+            "type": "vertical",
+            "padding": [8, 8, 8, 8],
+            "spacing": 2,
+            "controlWidth": true,
+            "controlHeight": false,
+            "expandWidth": true
+          },
+          "fitHeight": "preferred",
+          "children": [
+            {
+              "id": "MaterialRow",
+              "type": "group",
+              "template": true,
+              "size": [456, 26],
+              "layoutElement": {
+                "preferredHeight": 26
+              },
+              "children": [
+                {
+                  "id": "MaterialIcon",
+                  "type": "image",
+                  "sprite": "",
+                  "color": "#FFFFFFFF",
+                  "anchorMin": [0, 0.5],
+                  "anchorMax": [0, 0.5],
+                  "pivot": [0, 0.5],
+                  "pos": [2, 0],
+                  "size": [22, 22],
+                  "raycast": false
+                },
+                {
+                  "id": "MaterialText",
+                  "type": "text",
+                  "text": "",
+                  "fontSize": 17,
+                  "textColor": "#E0E0E0FF",
+                  "align": "Left",
+                  "anchorMin": [0, 0],
+                  "anchorMax": [1, 1],
+                  "size": [0, 0],
+                  "textPadding": [28, 30, 0, 0],
+                  "wrap": false,
+                  "overflow": "ellipsis"
+                },
+                {
+                  "id": "InfoIcon",
+                  "type": "button",
+                  "sprite": "uiBlockNano",
+                  "color": "#3A3A3AFF",
+                  "text": "?",
+                  "fontSize": 15,
+                  "textColor": "#F2E6CFFF",
+                  "anchorMin": [1, 0.5],
+                  "anchorMax": [1, 0.5],
+                  "pivot": [1, 0.5],
+                  "pos": [-2, 0],
+                  "size": [24, 24],
+                  "tooltip": {
+                    "title": "Source",
+                    "desc": ""
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SourceHeader",
+          "type": "text",
+          "text": "SOURCES",
+          "fontSize": 15,
+          "textColor": "#A8A8A8FF",
+          "align": "Left",
+          "textPadding": [12, 12, 0, 0],
+          "pos": [250, -100],
+          "size": [480, 20]
+        },
+        {
+          "id": "SourceScroll",
+          "type": "scroll",
+          "sprite": "uiBlockNano",
+          "color": "#1E1E1EFF",
+          "pos": [250, -170],
+          "size": [480, 120],
+          "scrollbar": true,
+          "scrollbarWidth": 18,
+          "scrollbarColor": "#555555FF",
+          "scrollHandleColor": "#A0A0A0FF",
+          "viewportPadding": [6, 6, 6, 6],
+          "layout": {
+            "type": "vertical",
+            "padding": [6, 6, 6, 6],
+            "spacing": 2,
+            "controlWidth": true,
+            "controlHeight": false,
+            "expandWidth": true
+          },
+          "fitHeight": "preferred",
+          "children": [
+            {
+              "id": "SourceRow",
+              "type": "group",
+              "template": true,
+              "size": [456, 24],
+              "layoutElement": {
+                "preferredHeight": 24
+              },
+              "children": [
+                {
+                  "id": "SourceDetail",
+                  "type": "text",
+                  "text": "",
+                  "fontSize": 14,
+                  "textColor": "#D8D8D8FF",
+                  "align": "Left",
+                  "anchorMin": [0, 0.5],
+                  "anchorMax": [0, 0.5],
+                  "pivot": [0, 0.5],
+                  "pos": [4, 0],
+                  "size": [320, 22],
+                  "wrap": false,
+                  "overflow": "ellipsis"
+                },
+                {
+                  "id": "GatherToggle",
+                  "type": "toggle",
+                  "text": "Gather",
+                  "fontSize": 13,
+                  "textColor": "#D8D8D8FF",
+                  "isOn": true,
+                  "boxSide": "left",
+                  "boxSize": 18,
+                  "checkSize": 14,
+                  "boxColor": "#CCCCCCFF",
+                  "checkColor": "#7CFC00FF",
+                  "anchorMin": [1, 0.5],
+                  "anchorMax": [1, 0.5],
+                  "pivot": [1, 0.5],
+                  "pos": [-4, 0],
+                  "size": [96, 22],
+                  "textPadding": [26, 0, 0, 0],
+                  "tooltip": {
+                    "title": "Gather",
+                    "desc": "Checked: keep this as a base material. Unchecked: expand it into its recipe."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "version": 2,
+  "name": "ScavCraftatypeConfirm",
+  "target": "overlay",
+  "width": 1920,
+  "height": 1080,
+  "sortingOrder": 300,
+  "closeOnEscape": true,
+  "elements": [
+    {
+      "id": "ConfirmWindow",
+      "type": "panel",
+      "sprite": "uiBlockNano",
+      "color": "#171717F7",
+      "pos": [0, 0],
+      "size": [560, 250],
+      "children": [
+        {
+          "id": "ConfirmTitle",
+          "type": "text",
+          "text": "Crafting risk",
+          "fontSize": 22,
+          "textColor": "#F2E6CFFF",
+          "align": "Left",
+          "textPadding": [24, 24, 0, 0],
+          "pos": [0, 98],
+          "size": [520, 30]
+        },
+        {
+          "id": "ConfirmText",
+          "type": "text",
+          "text": "",
+          "fontSize": 15,
+          "textColor": "#E0E0E0FF",
+          "align": "TopLeft",
+          "wrap": true,
+          "textPadding": [0, 0, 0, 0],
+          "pos": [0, 18],
+          "size": [500, 145]
+        },
+        {
+          "id": "ContinueButton",
+          "type": "button",
+          "sprite": "uiBlockNano",
+          "color": "#2F4A2FFF",
+          "text": "Continue",
+          "fontSize": 15,
+          "textColor": "#D8FFD8FF",
+          "onClick": "OnConfirmContinue",
+          "pos": [-72, -92],
+          "size": [120, 34]
+        },
+        {
+          "id": "CancelButton",
+          "type": "button",
+          "sprite": "uiBlockNano",
+          "color": "#4A2F2FFF",
+          "text": "Cancel",
+          "fontSize": 15,
+          "textColor": "#FFD8D8FF",
+          "onClick": "OnConfirmCancel",
+          "pos": [72, -92],
+          "size": [120, 34]
+        }
+      ]
+    }
+  ]
+}
