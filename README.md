@@ -18,6 +18,24 @@ Press `F6` in a run. Search for a craftable item or liquid. The right panel show
 - CUCoreLib UI (`CUCoreUI`) with game-style sprites and fonts.
 - Planner core is independent of Unity and covered by console tests.
 
+## Craft everything
+
+The **Craft everything** button builds the full dependency chain, checks that all raw materials and tools are available, then crafts each step in order. If any step is above the player's INT, it first shows a Continue/Cancel warning with the affected recipes and the 50% failure risk. It stops if a craft fails.
+
+## Source choices
+
+The calculator starts from the **base recipe**: direct ingredients are shown as materials, and craftable intermediates are not expanded by default. Each intermediate appears under **SOURCES** with a `Gather` checkbox. Checked keeps it as a base material, unchecked expands it into its recipe. Hover the checkbox for the explanation. Existing intermediates are netted out before their recipe is expanded.
+
+Quality tools are resolved to concrete items and included in the totals with `have/need`: cutting resolves to flimsy knife, low hammering to stick, higher hammering to makeshift digging tool, nails to nails, firestarter to firestarter, heat source to campfire. Any item with the required quality counts, not only the suggestion. Unresolved qualities fall back to the cheapest provider.
+
+## Known limits
+
+- Counts inventory and nearby craftable items within 10u, including container contents. Shows `have/need`, green when enough, red when not.
+- No queue/step list yet. The planner already returns ordered `Plan.Steps`, UI display is next.
+- Liquid total is shown, but container capacity and fill order are not planned yet.
+- Consumed quality ingredients resolve to one concrete provider item, alternatives are not ranked by layer availability.
+- Tested in-game on Linux/Proton: BepInEx loads the plugin, `F6` opens the UI, search and material rows work, and `[?]` tooltips render.
+
 ## Build
 
 Requirements:
@@ -69,21 +87,3 @@ dotnet run --project tests/ScavCraftatype.Tests/ScavCraftatype.Tests.csproj
 ```
 
 Covers shared-material aggregation, recipe yields, liquid goals, condition floors, reusable tools, cycles, and recipe choice.
-
-## Craft everything
-
-The **Craft everything** button builds the full dependency chain, checks that all raw materials and tools are available, then crafts each step in order. If any step is above the player's INT, it first shows a Continue/Cancel warning with the affected recipes and the 50% failure risk. It stops if a craft fails.
-
-## Source choices
-
-The calculator starts from the **base recipe**: direct ingredients are shown as materials, and craftable intermediates are not expanded by default. Each intermediate appears under **SOURCES** with a `Gather` checkbox. Checked keeps it as a base material, unchecked expands it into its recipe. Hover the checkbox for the explanation. Existing intermediates are netted out before their recipe is expanded.
-
-Quality tools are resolved to concrete items and included in the totals with `have/need`: cutting resolves to flimsy knife, low hammering to stick, higher hammering to makeshift digging tool, nails to nails, firestarter to firestarter, heat source to campfire. Any item with the required quality counts, not only the suggestion. Unresolved qualities fall back to the cheapest provider.
-
-## Known limits
-
-- Counts inventory and nearby craftable items within 10u, including container contents. Shows `have/need`, green when enough, red when not.
-- No queue/step list yet. The planner already returns ordered `Plan.Steps`, UI display is next.
-- Liquid total is shown, but container capacity and fill order are not planned yet.
-- Consumed quality ingredients resolve to one concrete provider item, alternatives are not ranked by layer availability.
-- Tested in-game on Linux/Proton: BepInEx loads the plugin, `F6` opens the UI, search and material rows work, and `[?]` tooltips render.
