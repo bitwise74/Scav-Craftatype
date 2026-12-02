@@ -1,5 +1,8 @@
 # Scav Craftatype
 
+> [!WARNING]
+> This mod is in beta and still has numerous bugs. Back up saves and expect things to break.
+
 Crafting calculator and auto-craft assistant for **Casualties: Unknown**.
 
 Press `F6` in a run. Search for a craftable item or liquid. The right panel shows:
