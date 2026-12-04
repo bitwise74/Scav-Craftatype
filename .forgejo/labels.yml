@@ -1,0 +1,44 @@
+# Label set for the repo. Create them in repo settings, with the API,
+# or with a label sync tool. Templates already reference bug and enhancement.
+
+# Type
+- name: bug
+  description: Something does not work
+  color: d73a4a
+- name: enhancement
+  description: New feature or improvement
+  color: a2eeef
+- name: documentation
+  description: README or docs
+  color: 0075ca
+- name: question
+  description: Not a bug, just asking
+  color: d876e3
+
+# Priority
+- name: "priority: critical"
+  description: Breaks the game or loses items
+  color: b60205
+- name: "priority: high"
+  description: Badly broken, no workaround
+  color: d93f0b
+- name: "priority: medium"
+  description: Annoying but playable
+  color: fbca04
+- name: "priority: low"
+  description: Cosmetic or nice to have
+  color: 0e8a16
+
+# Status
+- name: "status: needs info"
+  description: Waiting for more details from the reporter
+  color: fef2c0
+- name: duplicate
+  description: Already reported
+  color: cfd3d7
+- name: wontfix
+  description: Not planned
+  color: ededed
+- name: "good first issue"
+  description: Small, well scoped task for a new contributor
+  color: 7057ff
