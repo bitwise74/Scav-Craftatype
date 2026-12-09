@@ -1,0 +1,55 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Planner tests
+        run: dotnet run --project tests/ScavCraftatype.Tests/ScavCraftatype.Tests.csproj
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    # Needs a runner with Casualties: Unknown and CUCoreLib installed,
+    # or BASE_GAME_PATH / CUCORELIB_DLL_PATH pointing at them.
+    runs-on: self-hosted
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Build
+        env:
+          BASE_GAME_PATH: ${{ secrets.BASE_GAME_PATH }}
+          CUCORELIB_DLL_PATH: ${{ secrets.CUCORELIB_DLL_PATH }}
+        run: |
+          args=()
+          if [ -n "$BASE_GAME_PATH" ]; then args+=("/p:BaseGamePath=$BASE_GAME_PATH"); fi
+          if [ -n "$CUCORELIB_DLL_PATH" ]; then args+=("/p:CUCoreLibDllPath=$CUCORELIB_DLL_PATH"); fi
+          dotnet build src/ScavCraftatype.Mod/ScavCraftatype.Mod.csproj -c Release "${args[@]}"
+      - name: Package
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          mkdir -p dist/BepInEx/plugins/ScavCraftatype
+          cp src/ScavCraftatype.Mod/bin/Release/net48/ScavCraftatype.dll dist/BepInEx/plugins/ScavCraftatype/
+          cp README.md dist/
+          (cd dist && zip -r "../ScavCraftatype-${TAG}.zip" .)
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" "ScavCraftatype-${TAG}.zip" --title "$TAG" --generate-notes
