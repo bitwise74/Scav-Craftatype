@@ -21,9 +21,7 @@ jobs:
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: test
-    # Needs a runner with Casualties: Unknown and CUCoreLib installed,
-    # or BASE_GAME_PATH / CUCORELIB_DLL_PATH pointing at them.
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
@@ -31,15 +29,25 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
-      - name: Build
+      # Game assemblies and CUCoreLib cannot be committed or downloaded publicly.
+      # They live in a release tagged "refs" as game-refs.zip:
+      #   game/Assembly-CSharp.dll
+      #   game/UnityEngine.UI.dll
+      #   game/Unity.TextMeshPro.dll
+      #   CUCoreLib.dll
+      # The repo must stay private while that release exists.
+      - name: Fetch game references
         env:
-          BASE_GAME_PATH: ${{ secrets.BASE_GAME_PATH }}
-          CUCORELIB_DLL_PATH: ${{ secrets.CUCORELIB_DLL_PATH }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          args=()
-          if [ -n "$BASE_GAME_PATH" ]; then args+=("/p:BaseGamePath=$BASE_GAME_PATH"); fi
-          if [ -n "$CUCORELIB_DLL_PATH" ]; then args+=("/p:CUCoreLibDllPath=$CUCORELIB_DLL_PATH"); fi
-          dotnet build src/ScavCraftatype.Mod/ScavCraftatype.Mod.csproj -c Release "${args[@]}"
+          mkdir -p refs
+          gh release download refs --pattern 'game-refs.zip' --dir refs
+          unzip -q refs/game-refs.zip -d refs
+      - name: Build
+        run: |
+          dotnet build src/ScavCraftatype.Mod/ScavCraftatype.Mod.csproj -c Release \
+            /p:GameAssembliesDir="$PWD/refs/game" \
+            /p:CUCoreLibDllPath="$PWD/refs/CUCoreLib.dll"
       - name: Package
         env:
           TAG: ${{ github.ref_name }}
