@@ -13,6 +13,12 @@ Press `F6` in a run. Search for a craftable item or liquid. The right panel show
 - reusable tools and quality requirements,
 - warnings for cycles and consumed quality ingredients.
 
+## Install
+
+1. Install BepInEx 5 x64 into the game folder.
+2. Install CUCoreLib into `BepInEx/plugins/`.
+3. Grab `ScavCraftatype.dll` from the Releases page and put it in `BepInEx/plugins/ScavCraftatype/`.
+
 ## What is implemented
 
 - Live recipe graph from `Recipes.recipes`, so vanilla, modded, and future recipes work without a hand-written recipe table.
@@ -31,14 +37,6 @@ The calculator starts from the **base recipe**: direct ingredients are shown as 
 
 Quality tools are resolved to concrete items and included in the totals with `have/need`: cutting resolves to flimsy knife, low hammering to stick, higher hammering to makeshift digging tool, nails to nails, firestarter to firestarter, heat source to campfire. Any item with the required quality counts, not only the suggestion. Unresolved qualities fall back to the cheapest provider.
 
-## Known limits
-
-- Counts inventory and nearby craftable items within 10u, including container contents. Shows `have/need`, green when enough, red when not.
-- No queue/step list yet. The planner already returns ordered `Plan.Steps`, UI display is next.
-- Liquid total is shown, but container capacity and fill order are not planned yet.
-- Consumed quality ingredients resolve to one concrete provider item, alternatives are not ranked by layer availability.
-- Tested in-game on Linux/Proton: BepInEx loads the plugin, `F6` opens the UI, search and material rows work, and `[?]` tooltips render.
-
 ## Build
 
 Requirements:
@@ -46,6 +44,8 @@ Requirements:
 - Casualties: Unknown full release, with BepInEx 5 x64 installed.
 - `CUCoreLib.dll` in `BepInEx/plugins/`.
 - .NET SDK.
+
+The game's assemblies and CUCoreLib are not shipped with this repo, because they are the game's own code. Compiling the mod therefore requires a legal copy of the game installed. CI only runs the planner tests, and the release DLL is built locally from a full install.
 
 On Linux/Proton, BepInEx needs this Steam launch option once:
 
