@@ -68,6 +68,12 @@ dotnet build src/ScavCraftatype.Mod/ScavCraftatype.Mod.csproj
 
 The DLL is copied to `BepInEx/plugins/ScavCraftatype/`.
 
+To build and publish a GitHub release in one go, with `gh` authenticated:
+
+```bash
+./release.sh v0.1.0
+```
+
 ## Raw-item costs
 
 Costs only affect recipe choice and queue ordering. The built-in table is a seed. Override it next to the DLL in `costs.json`:
