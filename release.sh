@@ -15,7 +15,10 @@ fi
 
 cd "$(dirname "$0")"
 
-dotnet build src/ScavCraftatype.Mod/ScavCraftatype.Mod.csproj -c Release
+args=()
+if [ -n "${BASE_GAME_PATH:-}" ]; then args+=("/p:BaseGamePath=$BASE_GAME_PATH"); fi
+if [ -n "${CUCORELIB_DLL_PATH:-}" ]; then args+=("/p:CUCoreLibDllPath=$CUCORELIB_DLL_PATH"); fi
+dotnet build src/ScavCraftatype.Mod/ScavCraftatype.Mod.csproj -c Release "${args[@]}"
 
 zip="ScavCraftatype-${tag}.zip"
 rm -rf dist "$zip"
