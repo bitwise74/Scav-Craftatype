@@ -1,4 +1,7 @@
 # Scav Craftatype
+<p align="center">
+  <img width="250" height="250" alt="image" src="https://github.com/user-attachments/assets/bd04cdba-29bc-4687-8656-4d4ab2e603b7" />
+</p>
 
 > [!WARNING]
 > This mod is in beta and still has numerous bugs. Back up saves and expect things to break.
